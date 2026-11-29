@@ -3,71 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>XEVENZO - Owner Dashboard</title>
+<title>XEVENZO - Business Dashboard</title>
 <style>
-body{background:#0f0f0f;color:#fff;font-family:Arial;padding:12px;margin:0}
-.top{background:#1a1a1a;padding:15px;border-radius:14px;text-align:center;border:1px solid #333}
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#fff;font-family:Arial;padding:12px}
+.top{background:linear-gradient(135deg,#111,#1e1e1e);padding:18px;border-radius:16px;text-align:center;border:1px solid #333;animation:fade 1s}
+@keyframes fade{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+.logo{font-size:32px;font-weight:900;letter-spacing:2px}
+.logo span{color:#00ff88}
 .green{color:#00ff88}.red{color:#ff4444}.yellow{color:#ffcc00}
-.box{background:#1a1a1a;padding:14px;border-radius:14px;margin-top:12px;border:1px solid #333}
-.locked{border:2px dashed #ff4444;padding:12px;border-radius:10px;text-align:center;background:#220000}
-.worker{display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #333;font-size:14px}
-.btn{background:#00ff88;border:none;padding:10px 16px;border-radius:8px;font-weight:bold;width:100%}
-.small{font-size:12px;color:#aaa}
+.box{background:#141414;padding:14px;border-radius:16px;margin-top:12px;border:1px solid #2a2a2a}
+.locked{border:2px dashed #ff4444;padding:14px;border-radius:12px;text-align:center;background:#220000}
+.worker{display:flex;justify-content:space-between;padding:9px;border-bottom:1px solid #222;font-size:14px}
+.pulse{width:10px;height:10px;background:#00ff88;border-radius:50%;display:inline-block;animation:pulse 1.5s infinite}
+@keyframes pulse{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
+.btn{background:#00ff88;border:none;padding:12px;border-radius:10px;font-weight:bold;width:100%;font-size:15px}
+.small{font-size:12px;color:#888}
 </style>
 </head>
 <body>
-
 <div class="top">
-<h1>🛒 XEVENZO</h1>
-<p>Owner: ചിറ്റൂ | <span class="green">🟢 Server ON - 24 Hour - Render</span></p>
-<p>Mode: <span class="yellow">TEST MODE - 18 വരെ</span></p>
-<p>Manager: <span class="green">AUTO ON - നീ ഒന്നും ചെയ്യേണ്ട</span></p>
+<div class="logo">XEVEN<span>ZO</span></div>
+<p>Owner: ചിറ്റൂ | <span class="pulse"></span> <span class="green">24 Hour Server - Render</span></p>
+<p>Mode: <span class="yellow">TEST MODE - 18 വരെ</span> | Manager: <span class="green">AUTO ON</span></p>
+<p class="small">നീ ഒന്നും ചെയ്യേണ്ട - Manager എല്ലാം ചെയ്യും</p>
 </div>
-
-<div class="box">
-<h2>📦 ഇന്നത്തെ 3 Product - TEST</h2>
-<p>🔥 1 Trending + ⭐ 2 Essential</p>
-<p>Worker 1 തിരയുന്നു... | Rating 4.0+ | Review 500+</p>
-<p class="small">Rule: Daily 3 Product Only. 4 Category Rotate.</p>
-</div>
-
-<div class="box">
-<h2>💰 Payment - 【entity-Razorpay¦canonical_name=Razorpay】</h2>
-<div class="locked">
-<h3 class="red">🔒 LOCKED - GAP</h3>
-<p><b>【entity-Razorpay¦canonical_name=Razorpay】 - 18 വയസ്സിന് ശേഷം മാത്രം</b></p>
-<p>Manager ഇപ്പോൾ Fake Payment വെച്ച് Test ചെയ്യുന്നു</p>
-<p>18 ആയാൽ Manager തന്നെ Auto ON ആക്കും</p>
-</div>
-</div>
-
-<div class="box">
-<h2>📋 Orders</h2>
-<p>🔒 LOCKED - 18 വരെ Real Order ഇല്ല</p>
-<p>Test Orders: 0 | Real Orders: 0</p>
-<p class="small">Worker 4 - Waiting - Locked</p>
-</div>
-
-<div class="box">
-<h2>👷 Team - Manager + 6 Workers</h2>
-<div class="worker"><span>🧑‍💼 Manager AI</span><span class="green">AUTO - എല്ലാം നിയന്ത്രിക്കുന്നു</span></div>
-<div class="worker"><span>Worker 1 - Product Finder</span><span class="green">Working</span></div>
-<div class="worker"><span>Worker 2 - Price Checker</span><span class="green">Working</span></div>
-<div class="worker"><span>Worker 3 - Message Maker</span><span class="green">Working</span></div>
-<div class="worker"><span>Worker 4 - Order Watcher</span><span class="yellow">Locked</span></div>
-<div class="worker"><span>Worker 5 - Payment Matcher</span><span class="yellow">Test - Fake Payment</span></div>
+<div class="box"><h3>📦 ഇന്നത്തെ 3 Product - TEST</h3><p>🔥 1 Trending + ⭐ 2 Essential | Rating 4.0+ | Review 500+</p><p class="small">4 Category Rotate - Daily 3 Only - Manager Auto</p></div>
+<div class="box"><h3>💰 Payment - Razorpay</h3><div class="locked"><h3 class="red">🔒 LOCKED - GAP</h3><p><b> Razorpay - 18 വയസ്സിന് ശേഷം</b></p><p>Manager Fake Payment വെച്ച് Test ചെയ്യുന്നു. 18 ആയാൽ Auto ON.</p></div></div>
+<div class="box"><h3>📋 Orders</h3><p>🔒 LOCKED - Real Order ഇല്ല. Test മാത്രം.</p></div>
+<div class="box"><h3>👷 Manager + 6 Workers</h3>
+<div class="worker"><span>🧑‍💼 Manager AI</span><span class="green">AUTO</span></div>
+<div class="worker"><span>Worker 1 - Product</span><span class="green">Working</span></div>
+<div class="worker"><span>Worker 2 - Price</span><span class="green">Working</span></div>
+<div class="worker"><span>Worker 3 - Message</span><span class="green">Working</span></div>
+<div class="worker"><span>Worker 4 - Order</span><span class="yellow">Locked</span></div>
+<div class="worker"><span>Worker 5 - Payment</span><span class="yellow">Test Mode</span></div>
 <div class="worker"><span>Worker 6 - Tracking</span><span class="yellow">Locked</span></div>
 </div>
-
-<div class="box">
-<h2>📊 Daily Report - Manager</h2>
-<p>Manager എല്ലാ ദിവസവും Check ചെയ്യുന്നു. തെറ്റ് വന്നാൽ Manager തന്നെ ശരിയാക്കും. 18 വരെ Develop ആയിക്കൊണ്ടിരിക്കും.</p>
-<button class="btn" onclick="alert('Manager: ചിറ്റൂ, നീ ഒന്നും ചെയ്യേണ്ട. ഞാൻ നോക്കിക്കോളാം. 【entity-Razorpay¦canonical_name=Razorpay】 18 ആയാൽ Auto ON ആകും.')">Manager Report</button>
-</div>
-
-<div class="box">
-<p class="small" style="text-align:center">XEVENZO - Plan Locked - Termux Build - 【entity-Github¦canonical_name=Github】 + Render 24 Hour Server</p>
-</div>
-
+<div class="box"><button class="btn" onclick="alert('Manager: ചിറ്റൂ, എല്ലാം OK. Razorpay 18 ആയാൽ Auto ON ആകും.')">📊 Manager Report</button></div>
+<p class="small" style="text-align:center">XEVENZO - New Model - Business Focus - Plan Locked</p>
 </body>
 </html>
