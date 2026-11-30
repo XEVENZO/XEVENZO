@@ -1,35 +1,51 @@
-# XEVENZO - Manager AI - New Plan Only
+# XEVENZO - Manager AI - v2 Brain
 # Owner: ചിറ്റൂ - നീ ഒന്നും ചെയ്യേണ്ട
-# Payment: Razorpay LOCKED till 18 - GAP Ready
-# Server: Github + Render - 24 Hour
 # Plan: Daily 3 Product - 1 Trending + 2 Essential
 
 import time
 
-print("🛒 XEVENZO Manager AUTO ON")
+print("🛒 XEVENZO Manager AUTO ON - BRAIN v2")
 print("Mode: TEST MODE - 18 വരെ")
-print("Payment: Razorpay LOCKED - GAP")
-print("Server: Github + Render - 24 Hour")
-print("----------------------------------")
+print("Payment: 【entity-Razorpay¦canonical_name=Razorpay】 LOCKED - GAP")
 
-workers = [
-    "Worker 1 - Product Finder - Working",
-    "Worker 2 - Price Checker - Working",
-    "Worker 3 - Message Maker - Working",
-    "Worker 4 - Order Watcher - LOCKED till 18",
-    "Worker 5 - Payment Matcher - TEST Fake Payment",
-    "Worker 6 - Tracking - LOCKED till 18",
+# --- MANAGER BRAIN - അറിവ് ---
+PRODUCTS = [
+    {"name":"Product 1","cat":"Trending","price":999,"rating":4.5,"reviews":520,"emoji":"⌚"},
+    {"name":"Product 2","cat":"Essential","price":799,"rating":4.2,"reviews":600,"emoji":"🎧"},
+    {"name":"Product 3","cat":"Essential","price":599,"rating":4.0,"reviews":550,"emoji":"💡"},
+    {"name":"Product 4","cat":"Trending","price":899,"rating":3.8,"reviews":200,"emoji":"👜"},
 ]
+
+def manager_choose():
+    # Rule: Rating 4.0+ AND Review 500+ മാത്രം
+    good = [p for p in PRODUCTS if p["rating"] >= 4.0 and p["reviews"] >= 500]
+    trending = [p for p in good if p["cat"]=="Trending"][:1]
+    essential = [p for p in good if p["cat"]=="Essential"][:2]
+    return trending + essential
+
+def worker2_price_check(p):
+    # Worker 2 - വില തെറ്റാണോ എന്ന് നോക്കും
+    if p["price"] <= 0:
+        return "❌ വില തെറ്റ്"
+    if p["price"] > 2000:
+        return "⚠️ വില കൂടുതൽ - Profit നോക്കണം"
+    return f"✅ വില OK - ₹{p['price']} - Profit OK"
+
+def worker3_message(p):
+    # Worker 3 - Customer-ന് Message ഉണ്ടാക്കും
+    return f"Hi! {p['emoji']} {p['name']} - ₹{p['price']} - Rating {p['rating']}⭐ - Order ചെയ്യട്ടെ? - XEVENZO"
 
 count = 1
 while True:
     print(f"\n--- Manager Check #{count} ---")
-    print("🧑‍💼 Manager: എല്ലാം നോക്കുന്നു...")
-    for w in workers:
-        print(f"✅ {w}")
-    print("📦 Rule: Daily 3 Product - 1 Trending + 2 Essential")
-    print("💰 Razorpay: LOCKED - 18 ആയാൽ Auto ON ആകും")
-    print("📊 Report: തെറ്റ് ഇല്ല, എല്ലാം Work ചെയ്യുന്നു")
-    print("🔄 Manager Develop ആയിക്കൊണ്ടിരിക്കുന്നു...")
+    print("🧑‍💼 Manager: Daily 3 തിരഞ്ഞെടുക്കുന്നു...")
+    today = manager_choose()
+    for p in today:
+        print(f"📦 {p['emoji']} {p['name']} | {p['cat']} | ₹{p['price']} | ⭐{p['rating']} | {p['reviews']} Reviews")
+        print(f"   Worker 2 Price: {worker2_price_check(p)}")
+        print(f"   Worker 3 Msg: {worker3_message(p)}")
+    print("📦 Rule: Daily 3 - 1 Trending + 2 Essential - Rating 4.0+ Only")
+    print("💰 Razorpay: LOCKED - 18 ആയാൽ Auto ON")
+    print("🔄 Manager Brain v2 Working...")
     count += 1
     time.sleep(60)
